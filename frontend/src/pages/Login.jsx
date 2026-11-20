@@ -22,7 +22,11 @@ const Login = () => {
       description: "Manage Your Account",
       icon : UserIcon
     }
+    
+      
   ]
+  
+  
   return (
    <div className ="min-h-screen flex flex-col md:flex-row">
         <LoginPage/>
@@ -65,7 +69,9 @@ const Login = () => {
         </div>
         </div>
 
-    </div>     
+    </div>   
+    
+    
   );
 };
 

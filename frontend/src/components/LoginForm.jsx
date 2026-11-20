@@ -1,7 +1,10 @@
 import LoginPage from "./LoginPage" //reuses the welcome page
-import {Link} from "react-router-dom"; //link back to the portal selection page
+import {Link, useNavigate} from "react-router-dom"; //link back to the portal selection page
 import { ArrowLeftIcon, Loader2Icon } from "lucide-react"; 
 import { useState } from "react"; //stroing form values and track visibility
+import  axios  from "axios";
+
+
 
 //both poratls use this form.ech route supplies its own tittle and subtitle
 //mouting this file in app.jsx
@@ -13,14 +16,44 @@ const Loginform = ({ title, subtitle}) => {
   //starting with a password gidden
   const [showpassword, setShowPassword] = useState(false);
 
+  //navigation after successful goin.imported useNavigation
+  const navigate = useNavigate();
+
   //reserving a validation for any error.empty string showinf nothing
   const [error, setError] = useState("");
 
-  const handleSubmit = (e) => { //stoping the browser form relaoding
-    e.preventDefault();
+
+
+  //Axios login request
+  //get reguest
+  const handleSubmit = async (e) => {
+    e.preventDefault(); //stopping the form from reloading the page
+    setError("");
+
+    try{
+      const response = await axios.post(
+        "http://localhost:3000/api/v1/user/login",
+        {
+          identifier, password
+          },
+       
+      );
+      console.log(response.data.message);
+
+      if(response.data.success && response.data.token){ //login successful nav to employees details
+        //saving the returned token before opening the employee page
+        sessionStorage.setItem("token", response.data.token);  
+        
+        navigate('/employees');
+        }  
+    } catch(err){
     
-  
-  setError("")
+    setError(
+      err.response?.data?.message ||
+      err.message || 
+      "Login failed. Please try again"
+    );
+    }  
   };
   //validation of the fields ans sending the credential to express API
   //showing an error if login faisl.nav only after backend confirms si]uccess

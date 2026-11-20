@@ -149,11 +149,22 @@ continue****
 20.Added import outlet in layout.jsx file and export default to layout
 
 
-21.Webpage  to accessible.Nothing shows.Fixing it with AI.
+21.Webpage  to accessible.Nothing shows.
 
 22.Updating the Login page.Added div to add the header section the portal list and a footer section.Changed the color of the login page.Imported  npm install lucide-react to input icons.added portal options for user and employee.Under poratal list adding a div and inside it poratal oprtion.map method with arrow fun to add the link tag from react router dom.
 
 23.adding the login oprtions for user and employees in the loginform under frontend/components folder.
+
+24.Installed axios. Testring the APIs in postman to confim that it works before building the employee lost.Checking if any problems comes form API or the react interface.The test were successful-singup endpoint created a test account and login endpoint accepted the registered credentials.Frontend/pages/employees.jsx.
+
+25.Employee.jsx-Created the employee page using react & axios to request employees data from the backenend API.Used usestate to manage employee records,loading status and error messages.Used useEffect to intiiate the API reuest when thr component mounts.Added loading feedback and error handling for the request.
+
+26.Component/loginform.jsx-adding axios login request.connected the Recat login form to the backend using Axios Post with identifier and passwrod.Added sessionStorage code to save the returned token for authenticqte request.
+
+27.Update view employee details .jsx.added loading and error states, a search input and th employee-page layout.Added code to read the saved token and sent it in the Authorization header.Employee data assignmnet, card rendering and search filtering are still in progress
+
+-------BACKEND-----
+1.Updated validators/app to prepare the backend for request from react frontend.Added CORS conf before server.js atatches the routes
 
 
 
@@ -164,3 +175,7 @@ continue****
 4.Index.css had some issues(Fixed)
 5.frontend pages were not loading-Changed spelling of Route
 6.User email and password works but the link between login.jsx and login poratk are not workingthe poratls are are not working."/"was missing form the poratl link in login.jsx
+7.Fixed axios import, request method, login URL and form submit-handler connection.
+8.Fixed 404 response - corrected the request 
+9.Added missing token issue by connecting token storrage during login to the meployee request
+10.Corrected bearer header.The authenticated employee request still needs final verifications

@@ -25,13 +25,10 @@ const http = require('http');
 const SERVER_PORT = process.env.PORT || 3000;  //correcte with AI
 
 
-//application obj is stored in app
-//initialize express applicstion
-//this fun creates my express app and stores it in a variable 
-//called app
 
 
-app.listen
+
+
 
 //middleware -allows express to read JSON data sent in request
 app.use(express.json());

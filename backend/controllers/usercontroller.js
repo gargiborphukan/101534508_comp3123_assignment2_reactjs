@@ -111,7 +111,7 @@ const loginUser = async (req, res)  => {
             // return 401 for both user not found and wrong password but not disclosing it
             return res.status(401).json({
                 success: false, 
-                messge: "Invalid username/email or password"
+                message: "Invalid username/email or password"
             });
         
         }

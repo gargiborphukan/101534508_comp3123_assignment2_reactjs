@@ -7,7 +7,7 @@ import Signup from "./pages/Signup.jsx";
 import AddEmployee from "./pages/AddEmployee.jsx";
 import EditEmployee from "./pages/EditEmployee.jsx";
 import ViewEmployeeDetails from "./pages/ViewEmployeeDetails.jsx";
-import EmployeeListWithSearch from "./pages/EmployeeListWithSearch.jsx";
+import Employees from "./pages/Employees.jsx";
 import NotFound from "./pages/NotFound.jsx"
 
 
@@ -27,7 +27,7 @@ const App = () => {
       <Route path="/addemployee" element={<AddEmployee/>}/>
       <Route path="/editemployee" element={<EditEmployee/>}/>
       <Route path="/viewemployeedetails" element={<ViewEmployeeDetails/>}/>
-      <Route path="/employeelist" element={<EmployeeListWithSearch/>}/>
+      <Route path="/employees" element={<Employees/>}/>
       </Route>
       <Route path="*" element={<NotFound/>}/>
       
