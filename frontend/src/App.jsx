@@ -25,8 +25,8 @@ const App = () => {
       <Route  element={<Layout/>}> 
       <Route path="/signup" element={<Signup/>}/>
       <Route path="/addemployee" element={<AddEmployee/>}/>
-      <Route path="/editemployee" element={<EditEmployee/>}/>
-      <Route path="/viewemployeedetails" element={<ViewEmployeeDetails/>}/>
+      <Route path="/editemployee/:id" element={<EditEmployee/>}/>
+      <Route path="/viewemployeedetails/:id" element={<ViewEmployeeDetails/>}/>
       <Route path="/employees" element={<Employees/>}/>
       </Route>
       <Route path="*" element={<NotFound/>}/>
