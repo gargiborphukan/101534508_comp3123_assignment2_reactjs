@@ -1,6 +1,8 @@
 import {  useState } from 'react'; 
 import {useNavigate} from "react-router-dom";
 import axios from 'axios';
+import ImageUpload from '../components/ImageUploads';
+import { API_URL } from '../config';
 
 
 
@@ -16,6 +18,8 @@ const AddEmployee = () => {
   const [salary, setSalary] = useState("");
   const [joining, setJoining] = useState("");
   const [department, setDepartment] = useState("");
+  const [picture, setPicture] = useState(null);
+
 
   const [error, setError] = useState();
   
@@ -32,21 +36,25 @@ const AddEmployee = () => {
         return;
       }
      try {
+      //FormData at the submit time so it holds the current values
+      const formData = new FormData();
+      formData.append("first_name", firstName);
+      formData.append("last_name", lastName);
+      formData.append("email", emailId);
+      formData.append("position", position);
+      formData.append("salary", Number(salary));
+      formData.append("date_of_joining", joining);
+      formData.append("department", department);
+
+      if(picture){
+        formData.append("image", picture);
+      }
       //POST method,uses the exact filed snames from postman
        const response = await axios.post(
-        "http://localhost:3000/api/v1/emp/employees",
-        {
-          
-            first_name : firstName,
-            lat_name: lastName,
-            position,
-            salary: Number(salary),
-            date_of_joining : joining,
-            department,
-          }, 
-
-          
-          {headers:{Authorization: `Bearer ${token}`}}
+        `${API_URL}/api/v1/emp/employees`,
+      
+        formData,  
+        {headers:{Authorization: `Bearer ${token}`}}
         );
        
       console.log(response.data);
@@ -70,32 +78,34 @@ const AddEmployee = () => {
         <div>
         {/*USED AI TO CORRECT */}
         <input type="text" placeholder="First Name" value={firstName} 
-        on onChange={(e) => setFirstName(e.target.value)}required/>
+        onChange={(e) => setFirstName(e.target.value)}required/>
 
         <input type="text" placeholder="Last Name" value={lastName} 
-        on onChange={(e) => setFirstName(e.target.value)}required/>
+        onChange={(e) => setLastName(e.target.value)}required/>
 
-        <input type="text" palceholder="Email Id" value={emailId} 
-        on onChange={(e) => setFirstName(e.target.value)}required/>
+        <input type="email" palceholder="Email Id" value={emailId} 
+        onChange={(e) => setEmailId(e.target.value)}required/>
 
         <input type="text" placeholder="Position" value={position} 
-        on onChange={(e) => setFirstName(e.target.value)}required/>
+        onChange={(e) => setPosition(e.target.value)}required/>
 
         <input type="number" placeholder="Salary" value={salary} 
-        on onChange={(e) => setFirstName(e.target.value)}required/>
+        onChange={(e) => setSalary(e.target.value)}required/>
 
-        <input type="date" placeholder="Date of Joining" value={joining} 
-        on onChange={(e) => setFirstName(e.target.value)}required/>
+        <input type="date"  value={joining} 
+        onChange={(e) => setJoining(e.target.value)}required/>
 
         <input type="text" placeholder="Department" value={department} 
-        on onChange={(e) => setFirstName(e.target.value)}required/>
+        onChange={(e) => setDepartment(e.target.value)}required/>
+
+        <ImageUpload onInput={setPicture}/>
 
         <div className="flex justify-end gap-3">
-         <button onClickc={()=> navigate(-1)} className="p-2 rounded-lg hover:bg-slate-100 transition-colors
+         <button type="submit" onClick={()=> navigate(-1)} className="p-2 rounded-lg hover:bg-slate-100 transition-colors
              text-slate-400 hover:text-slate-600">
-              < X className="w-5 h-5"/>Cancel
+              Cancel
           </button >
-          <button className="p-2 rounded-lg hover:bg-slate-100 transition-colors
+          <button type="submit" className="p-2 rounded-lg hover:bg-slate-100 transition-colors
              text-slate-400 hover:text-slate-600" >
               Add Employee
 
@@ -107,7 +117,7 @@ const AddEmployee = () => {
             
        </div>
     </div>
-  )
-}
+  );
+};
 
 export default AddEmployee

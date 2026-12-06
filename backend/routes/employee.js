@@ -6,6 +6,9 @@ const express = require('express');
 //cretaing a new express route
 const router = express.Router();
 
+//A2 - Images
+const fileUpload = require ('../middleware/file-upload');
+
 
 //importing employee controller functions
 const {
@@ -27,16 +30,20 @@ const {
 router.get('/employees',authMiddleware, getEmployees); 
 
 //CREATE an employee
-router.post('/employees', authMiddleware, createEmployee);
+//A2 Images
+router.post('/employees', authMiddleware, fileUpload.single('image'),
+createEmployee);
 
 //GET one employee by ID
 router.get('/employees/:eid', authMiddleware, getEmployeeById);
 
 //update an employee
-router.put('/employees/:eid', authMiddleware, updateEmployee);
+//A2 Images
+router.put('/employees/:eid', authMiddleware, fileUpload.single('image'),
+updateEmployee);
 
 //delete an employee
-router.delete('/employees', authMiddleware, deleteEmployee);
+router.delete('/employees/', authMiddleware, deleteEmployee);
 
 
 //the :eid is a route parameter.express makes it avilable through req.params.eid. 

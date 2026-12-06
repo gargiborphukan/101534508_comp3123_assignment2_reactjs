@@ -4,7 +4,7 @@ const mongoose = require("mongoose");
 //imports mongoose pacakge without which our app will not have the Mongoose 
 //methods which we will use to connect to and work with MongoDb
 
-const MongoDb_URI = process.env.MongoDb_URI;
+const MongoDb_URI = process.env.MongoDb_URI || process.env.MONGODB_URI;
 //this gets mongodb connection string from .env file.
 //process.env is how node.js access envi variables
 //process.env.MongoDb_URI = give me the value stored under MONGODB_URI(we dont want

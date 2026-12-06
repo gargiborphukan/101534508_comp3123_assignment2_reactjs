@@ -55,17 +55,28 @@ const employeeSchema = new mongoose.Schema({
         type        : mongoose.Schema.Types.ObjectId,
         ref         : "User", //refernces the user model
         required    : [true, "An employee must have an owner(user)"]
-    }
-},
-//schema options
+    },
+
+
+    //Assignment 2-Upload photo
+    profile_picture : {
+        type        : String ,
+        default     : ""
+
+     }
+    },
     {
+//schema options
+    
 
     timestamps      : {
         createdAt   : "created_at", 
         updatedAt   : "updated_at"
+
       }
 
     }
+   
 
 
 );

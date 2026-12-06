@@ -9,3 +9,7 @@ node_modules/
 #prevents generated log files
 # from being commited
 logs/
+
+backend/.env
+backend/uploads/*
+!backend/uploads/.gitkeep

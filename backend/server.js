@@ -24,6 +24,9 @@ const http = require('http');
 //define server port
 const SERVER_PORT = process.env.PORT || 3000;  //correcte with AI
 
+//A2 Images
+const path = require('path');
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 
 

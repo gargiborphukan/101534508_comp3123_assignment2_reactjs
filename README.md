@@ -106,7 +106,7 @@ Before running the application , install or configure:
 
 continue****
 ////------------------------------------------------------------------------/////
-//--COMP3123 Assignmnet 2 -Building A full stack MERN employee application--//
+##--COMP3123 Assignment 2 -Building A full stack MERN employee application--##
 
 1.Log In to MongoDb Atlas.Connect to existing cluster.Browser collection->Create Database->name:comp3123_assignment2, collection name-users
 
@@ -161,21 +161,59 @@ continue****
 
 26.Component/loginform.jsx-adding axios login request.connected the Recat login form to the backend using Axios Post with identifier and passwrod.Added sessionStorage code to save the returned token for authenticqte request.
 
-27.Update view employee details .jsx.added loading and error states, a search input and th employee-page layout.Added code to read the saved token and sent it in the Authorization header.Employee data assignmnet, card rendering and search filtering are still in progress
+27.Update view employee details .jsx.added loading and error states, a search input and th employee-page layout.Added code to read the saved token and sent it in the Authorization header.Employee data assignmnet, card rendering and search filtering are still in progress.
 
--------BACKEND-----
-1.Updated validators/app to prepare the backend for request from react frontend.Added CORS conf before server.js atatches the routes
+28.AddEmployee.jsx - Chekced the api call for the employee by id.Added imports for axios,usenavigation, use state. added state matching the employee controller UPDATE employee method. The add employee page lets a logged-in user create a new employee record.On submit the app sens a POST request to '/api/v1/emp/employees' witht eh saved login witht thew authorized token. After employee is saved, the user is redirected tot he employee list.if the request fails the page shows the error message returnde by the backend
+
+29.Profile picture -Created a file under src/components/ImageUplaods.jsx.
 
 
+## BACKEND-----##
+1.Updated validators/app to prepare the backend for request from react frontend.Added CORS conf before server.js atatches the routes.
+2.validating the route calls for the employees by id
+3.Added the profile_picture field in the model folder-employee.js
+4.Created a uploads folder at the root of backend.Installed Multer
+5.Created middleware/file-upload.js using Multer to save uploaded images into backend/uploads. Added a file type filter and size limit.
+6.Updated the employee routes and controller so create and update accept multipart/form-data and save the image path in profile_picture.
+7.Added ProtectedRoute.jsx so pages are only available to users with a saved token. Added config.js in the frontend to hold the API URL.
 
-///------------TroubleShooting----------------///
-1.Imported vite conf twice.App didnt run.Removed the duplicate import (Fixed)
-2.Error starting backend.Duplicate express expression.deleted (Fixed)
-3.error starting backend.Mongo confi and duplictae cmd in server.js(Fixed)
-4.Index.css had some issues(Fixed)
-5.frontend pages were not loading-Changed spelling of Route
-6.User email and password works but the link between login.jsx and login poratk are not workingthe poratls are are not working."/"was missing form the poratl link in login.jsx
-7.Fixed axios import, request method, login URL and form submit-handler connection.
-8.Fixed 404 response - corrected the request 
-9.Added missing token issue by connecting token storrage during login to the meployee request
-10.Corrected bearer header.The authenticated employee request still needs final verifications
+## DOCKER-------##
+1. Created Dockerfiles for backend and frontend, and a .dockerignore for each.
+2. Frontend is built with Vite and served by nginx (frontend/nginx.conf), with a fallback to index.html so React Router pages work on refresh.
+3. docker-compose.yml runs backend (3000), frontend (5173), mongo and mongo-express (8081). Volumes: mongo-data and uploads.
+4. Inside Docker the database URI is mongodb://mongo:27017/comp3123_assignment2 (the service name is the host).
+5. Run: docker compose up --build
+6. Stop: docker compose down (add -v to also delete database data)
+
+## TroubleShooting----------------##
+1. Imported vite conf twice.App didnt run.Removed the duplicate import (Fixed)
+2 .Error starting backend.Duplicate express expression.deleted (Fixed)
+3. error starting backend.Mongo confi and duplictae cmd in server.js(Fixed)
+4. Index.css had some issues(Fixed)
+5. frontend pages were not loading-Changed spelling of Route
+6. User email and password works but the link between login.jsx and login poratk are not workingthe poratls are are not working."/"was missing form the poratl link in login.jsx
+7. Fixed axios import, request method, login URL and form submit-handler connection.
+8. Fixed 404 response - corrected the request 
+9. Added missing token issue by connecting token storrage during login to the meployee request
+10. Corrected bearer header.The authenticated employee request still needs final verifications
+11. Employee list returned 401. Token was not sent or the Bearer header was wrong. Fixed the Authorization header (Fixed).
+12. Edit button opened a blank page. The route was missing the colon (/employees/edit/:id) and navigate() used a different path (Fixed).
+13. ProtectedRoute is not defined. Missing import in App.jsx. ProtectedRoute must render <Outlet /> (Fixed).
+14. View page crashed. State was named employees but JSX used employee. Used one name everywhere (Fixed).
+15. Edit form stayed empty. Used res.data.employees and emp.emailId. Correct: res.data.employee and emp.email (Fixed).
+16. Department field could not be typed in. onChange called setJoining instead of setDepartment (Fixed).
+17. Edit form layout did not show two columns. Class typo "grig" instead of "grid" (Fixed).
+18. Department badge and hovered row were unreadable (dark text on dark background). Changed to light colors (Fixed).
+19. Frontend container exited with code 1 and localhost:5173 would not load. Typo in nginx.conf ("indecx"). Corrected and rebuilt (Fixed).
+20. Refreshing a page gave 404. Added try_files $uri $uri/ /index.html; to nginx.conf (Fixed).
+21. Mongo Express would not connect. Variable name had a typo (ME_CONFIG_MONGODB_URl). Used ME_CONFIG_MONGODB_URL (Fixed).
+22. Login failed after moving to Docker. Docker uses its own empty MongoDB, not Atlas. Created a new user with the signup endpoint (Fixed).
+23. Browser CORS error. Set CORS_ORIGIN=http://localhost:5173 in .env (Fixed).
+24. Frontend still called the old API URL. VITE_API_URL is baked in at build time. Rebuilt with --build and hard refreshed (Ctrl+Shift+R) (Fixed).
+
+
+## Known Limitations / Not Completed
+
+- Requirement 14 (Frontend Error Handling) is not completed.
+  - Not implemented: friendly messages for all error cases (401, 409, 400, 403/404, 429), redirect to login on session expiry, network failure message, and client-side file type/size validation.
+  - Partially present: the pages show the error message returned by the backend and catch failed requests so the app does not crash.

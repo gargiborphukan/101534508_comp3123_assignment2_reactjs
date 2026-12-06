@@ -1,10 +1,17 @@
-//i mportinh jsonwebtoken to create JWT tokens after login
-const jwt = require('jsonwebtoken');
+
 
 //import the user model to serach and create users in MongoDb
 const Employee = require('../models/employee');
 
 const mongoose = require('mongoose');
+
+const fs = require ('fs');
+
+//A2-remove an uploaded pic if req fails
+//USED AI TO CODE
+const removeUploadedFile = (req) => {
+    if (req.file) fs.unlink(req.file.path, () => {});
+}
 
 //----GET (api/v1/emp/employees) - get all employees---
 const getEmployees = async (req, res) => {
@@ -38,7 +45,11 @@ const createEmployee = async (req, res) => {
             salary,
             date_of_joining,
             department
-        } = req.body;
+        } = req.body; 
+
+   //req.file exist only after the user chose a pic
+   //A2 - Images
+   const profile_picture = req.file ? req.file.path.replace(/\\/g, '/'): "";   
 
  //Creating a new employee in MongoDb
  const employee = await Employee.create({
@@ -49,6 +60,7 @@ const createEmployee = async (req, res) => {
             salary,
             date_of_joining,
             department,
+            profile_picture, ///A2
 
             user: req.user.userId //associating the employee with the authenticated user
         });
@@ -145,7 +157,8 @@ const createEmployee = async (req, res) => {
             'position',
             'salary',
             'date_of_joining',
-            'department'
+            'department',
+            
         ];
 
         for (const field of allowedFields) {   //**USED AI TO CODE**//
@@ -153,8 +166,23 @@ const createEmployee = async (req, res) => {
                 employee[field] = req.body[field];
             }
         }
-        //save and run mongoose schema validation
+
+        ///A2 -Images
+        //USED AI TO FIX
+        //Updating profile pic only if new file was uploaded--
+        const oldPicture = employee.profile_picture;
+        if(req.file){
+            employee.profile_picture = req.file.path.replace(/\\/g,'/');
+        }
         await employee.save();
+
+        //delete the old picture only after save succede
+            if(employee.profile_picture){
+                fs.unlink(oldPicture, (err) => {
+                    if(err) console.log("Could not delete old picture:", err.message);
+                });
+
+            }
 
         return res.status(200).json({
             success: true,
@@ -162,6 +190,8 @@ const createEmployee = async (req, res) => {
             employee
         });
     } catch (error) {
+        removeUploadedFile(req);
+        
         if (error.name === 'ValidationError' || 
             error.name === 'CastError'
         ) {

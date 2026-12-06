@@ -45,7 +45,7 @@ const payload = {
 
 //creating a JWT using the secret key form the .env file
 const token = jwt.sign(payload, process.env.JWT_SECRET,{
-    expiresIn: "1h"
+    expiresIn: "12h"
 }); //specify expiresIn for 1h
 
 

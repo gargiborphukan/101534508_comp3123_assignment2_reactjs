@@ -3,6 +3,7 @@ import {Link, useNavigate} from "react-router-dom"; //link back to the portal se
 import { ArrowLeftIcon, Loader2Icon } from "lucide-react"; 
 import { useState } from "react"; //stroing form values and track visibility
 import  axios  from "axios";
+import {API_URL} from "../config"; //importing the backend url
 
 
 
@@ -32,7 +33,7 @@ const Loginform = ({ title, subtitle}) => {
 
     try{
       const response = await axios.post(
-        "http://localhost:3000/api/v1/user/login",
+        `${API_URL}/api/v1/user/login`,
         {
           identifier, password
           },
